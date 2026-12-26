@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+.env.local
+database/*.sqlite
+database/*.sqlite-shm
+database/*.sqlite-wal
+*.log
+.DS_Store

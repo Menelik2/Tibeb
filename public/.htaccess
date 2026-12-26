@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Forward API calls to REST router
+    RewriteRule ^api(/.*)?$ api/index.php [QSA,L]
+
+    # Clean /admin route
+    RewriteRule ^admin/?$ admin.php [QSA,L]
+
+    # Serve existing files and directories directly
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Fallback to storefront
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
